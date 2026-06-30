@@ -97,11 +97,12 @@ function ZodiacHitBadge({ hit }: { hit: ZodiacHit }) {
   );
 }
 
-function SummaryCard({ data }: { data: BacktestEntry[] }) {
-  // Build hit-count distribution from already-filtered zodiac_hits
+function SummaryCard({ data, summaryMinHits = 2 }: { data: BacktestEntry[]; summaryMinHits?: number }) {
   const hitDist: Record<number, number> = {};
   for (const entry of data) {
     for (const hit of entry.zodiac_hits) {
+      if (!ZODIAC_BY_ID[hit.zodiac_id]) continue;  // 防禦：過濾掉非 1-12 的無效 zodiac_id
+      if (hit.hit_count < summaryMinHits) continue;
       hitDist[hit.hit_count] = (hitDist[hit.hit_count] ?? 0) + 1;
     }
   }
@@ -212,10 +213,10 @@ export default function BacktestScreen() {
   const [activeTab, setActiveTab] = useState<LotteryTypeKey>('lotto');
   const [backtestData, setBacktestData] = useState<BacktestResponse | null>(null);
   const [backtestLoading, setBacktestLoading] = useState(false);
-  const fetchBacktest = useCallback(async (type: LotteryTypeKey) => {
+  const fetchBacktest = useCallback(async (type: LotteryTypeKey, bustCache = false) => {
     setBacktestLoading(true);
     setBacktestData(null);
-    const res = await getBacktest(type, 15);
+    const res = await getBacktest(type, 15, bustCache);
     setBacktestData(res);
     setBacktestLoading(false);
   }, []);
@@ -247,7 +248,10 @@ export default function BacktestScreen() {
     <>
       {/* Summary stats card — appears once data loads */}
       {backtestData?.status === 'ok' && (
-        <SummaryCard data={backtestData.data} />
+        <SummaryCard
+          data={backtestData.data}
+          summaryMinHits={activeTab === 'lotto' ? 3 : 2}
+        />
       )}
 
       {/* Tab switcher */}
@@ -299,7 +303,7 @@ export default function BacktestScreen() {
         }}>
         <Text style={{ fontSize: 12, color: textSecondary }}>近 15 期回測紀錄</Text>
         <TouchableOpacity
-          onPress={() => void fetchBacktest(activeTab)}
+          onPress={() => void fetchBacktest(activeTab, true)}
           activeOpacity={0.7}
           style={{
             flexDirection: 'row',

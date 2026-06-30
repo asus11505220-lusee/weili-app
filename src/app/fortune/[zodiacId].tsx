@@ -273,20 +273,13 @@ export default function FortuneDetailScreen() {
                   shadowRadius: 16,
                   elevation: 8,
                 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 12 }}>
-                  <View
-                    style={{
-                      width: 4,
-                      height: 20,
-                      backgroundColor: accentColor,
-                      borderRadius: 2,
-                      marginRight: 10,
-                    }}
-                  />
-                  <Text style={{ fontSize: 14, fontWeight: 'bold', color: accentColor, letterSpacing: 2 }}>
-                    第二區  特別號碼
-                  </Text>
-                  <Text style={{ fontSize: 11, color: textSecondary, marginLeft: 8 }}>( 1 個 )</Text>
+                <View style={{ alignItems: 'center', marginBottom: 12 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 14, fontWeight: 'bold', color: accentColor, letterSpacing: 2 }}>
+                      特別號碼
+                    </Text>
+                    <Text style={{ fontSize: 11, color: textSecondary, marginLeft: 8 }}>( 1 個 )</Text>
+                  </View>
                 </View>
                 <NumberBall num={state.fortune.specialNumber} size={72} color={accentColor} isSpecial />
                 <Text style={{ fontSize: 10, color: textSecondary, marginTop: 8, letterSpacing: 1 }}>

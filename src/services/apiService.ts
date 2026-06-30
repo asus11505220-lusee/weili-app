@@ -59,11 +59,16 @@ export type BacktestResponse = {
 // Internal helpers
 // ---------------------------------------------------------------------------
 
+const API_KEY = 'Fortune2026-SuperKey';
+
 async function fetchWithTimeout(url: string, ms = 5000): Promise<Response> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    return await fetch(url, { signal: ctrl.signal });
+    return await fetch(url, {
+      signal: ctrl.signal,
+      headers: { 'X-API-KEY': API_KEY },
+    });
   } finally {
     clearTimeout(timer);
   }
@@ -102,10 +107,12 @@ export async function getLatestLotto(): Promise<LatestLottoResponse> {
 export async function getBacktest(
   type: LotteryTypeKey,
   limit = 15,
+  bustCache = false,
 ): Promise<BacktestResponse> {
   try {
+    const bust = bustCache ? '&bust_cache=1' : '';
     const res = await fetchWithTimeout(
-      `${API_BASE_URL}/api/v1/backtest?type=${type}&limit=${limit}`,
+      `${API_BASE_URL}/api/v1/backtest?type=${type}&limit=${limit}${bust}`,
       120_000, // out-of-sample backtest can take up to ~2 min on first run
     );
     if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
