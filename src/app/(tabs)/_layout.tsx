@@ -1,4 +1,4 @@
-import { MaterialCommunityIcons, MaterialIcons } from '@expo/vector-icons';
+import { MaterialCommunityIcons, MaterialIcons, Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -53,6 +53,13 @@ export default function TabLayout() {
         options={{
           title: '我的收藏',
           tabBarIcon: ({ color }) => <MaterialIcons name="bookmark" size={24} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="backtest"
+        options={{
+          title: '回測分析',
+          tabBarIcon: ({ color }) => <Ionicons name="analytics" size={24} color={color} />,
         }}
       />
     </Tabs>

@@ -33,10 +33,11 @@ export default function HomeScreen() {
 
   const handleUpgradePress = () => {
     trackUpgradeButtonClicked();
+    const message = '專業版火熱開發中！未來將解鎖「永久去廣告」與「大樂透求籤」及15期回測數據功能，敬請期待！';
     if (Platform.OS === 'web') {
-      window.alert('專業版火熱開發中，敬請期待！');
+      window.alert(message);
     } else {
-      Alert.alert('👑 升級專業版', '專業版火熱開發中，敬請期待！');
+      Alert.alert('👑 升級專業版', message, [{ text: 'OK' }]);
     }
   };
 
@@ -104,7 +105,7 @@ export default function HomeScreen() {
             👑  升級專業版
           </Text>
           <Text style={{ fontSize: 12, color: textSecondary, marginTop: 6, letterSpacing: 0.5 }}>
-            去廣告 / 無限收藏
+            去廣告 / 大樂透 / 回測數據
           </Text>
         </TouchableOpacity>
 

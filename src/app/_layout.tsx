@@ -1,4 +1,5 @@
 import { NavigationBar } from 'expo-navigation-bar';
+import * as SplashScreen from 'expo-splash-screen';
 import { Stack } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform, StatusBar } from 'react-native';
@@ -10,6 +11,8 @@ import { initFirebaseAnalytics } from '@/lib/analytics';
 import { hydrateDailyClicks } from '@/lib/daily-clicks';
 import { initAds } from '@/lib/ads-init';
 import { logger } from '@/lib/logger';
+
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   useEffect(() => {
@@ -24,6 +27,7 @@ export default function RootLayout() {
           logger.error(`[Bootstrap] task ${index} failed:`, result.reason);
         }
       });
+      SplashScreen.hideAsync();
     });
 
     if (Platform.OS === 'android') {

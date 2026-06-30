@@ -370,6 +370,51 @@ export default function FortuneDetailScreen() {
             <AdBanner />
 
           </View>
+        ) : state.saving ? (
+          <View style={{ alignItems: 'center', paddingVertical: 48, paddingHorizontal: 24 }}>
+            <ActivityIndicator size="large" color={accentColor} style={{ marginBottom: 24 }} />
+            <Text
+              style={{
+                fontSize: 20,
+                fontWeight: 'bold',
+                color: textPrimary,
+                marginBottom: 12,
+                letterSpacing: 1,
+                textAlign: 'center',
+              }}>
+              正在運算命運密碼...
+            </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                color: textSecondary,
+                textAlign: 'center',
+                lineHeight: 26,
+                marginBottom: 20,
+              }}>
+              系統正結合您的生肖星象能量{'\n'}與千期歷史數據進行深度推演{'\n'}請稍候，這不是隨機產號
+            </Text>
+            <View
+              style={{
+                backgroundColor: `${primaryColor}22`,
+                borderRadius: 14,
+                borderWidth: 1,
+                borderColor: `${primaryColor}55`,
+                paddingVertical: 14,
+                paddingHorizontal: 24,
+              }}>
+              <Text
+                style={{
+                  fontSize: 13,
+                  color: accentColor,
+                  textAlign: 'center',
+                  lineHeight: 24,
+                  letterSpacing: 0.5,
+                }}>
+                ⏳ 首次計算約需 10～60 秒{'\n'}非隨機產號，系統真的在認真算 🔮
+              </Text>
+            </View>
+          </View>
         ) : (
           <View style={{ alignItems: 'center', paddingVertical: 40, paddingHorizontal: 20 }}>
             <Text style={{ fontSize: 56, marginBottom: 16 }}>✨</Text>

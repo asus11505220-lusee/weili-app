@@ -71,8 +71,9 @@ export const ZODIAC_SIGNS: ZodiacSign[] = [
 ];
 
 export const LOTTERY_TYPES: LotteryType[] = [
-  { id: 'weili', label: '威力彩', primaryMin: 1, primaryMax: 38, primaryCount: 6, specialMin: 1, specialMax: 8, hasSpecial: true },
-  { id: 'jincai539', label: '今彩539', primaryMin: 1, primaryMax: 39, primaryCount: 5, hasSpecial: false },
+  { id: 'weili',     label: '威力彩', primaryMin: 1, primaryMax: 38, primaryCount: 6, specialMin: 1, specialMax: 8,  hasSpecial: true  },
+  { id: 'jincai539', label: '今彩539', primaryMin: 1, primaryMax: 39, primaryCount: 5,                               hasSpecial: false },
+  { id: 'lotto',     label: '大樂透', primaryMin: 1, primaryMax: 49, primaryCount: 6, specialMin: 1, specialMax: 49, hasSpecial: true  },
 ];
 
 export const ZODIAC_MAP: Record<string, ZodiacSign> = Object.fromEntries(

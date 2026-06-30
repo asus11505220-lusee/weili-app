@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 
 import { logger } from '@/lib/logger';
 
-export type AnalyticsLotteryType = '539' | '威力彩';
+export type AnalyticsLotteryType = '539' | '威力彩' | '大樂透';
 
 const EVENT_FORTUNE_DRAWN = 'fortune_drawn';
 const EVENT_FORTUNE_SAVED = 'fortune_saved';
@@ -10,7 +10,9 @@ const EVENT_AD_REWARD_CLAIMED = 'ad_reward_claimed';
 const EVENT_UPGRADE_BUTTON_CLICKED = 'upgrade_button_clicked';
 
 export function toAnalyticsLotteryType(lotteryId: string): AnalyticsLotteryType {
-  return lotteryId === 'jincai539' ? '539' : '威力彩';
+  if (lotteryId === 'jincai539') return '539';
+  if (lotteryId === 'lotto') return '大樂透';
+  return '威力彩';
 }
 
 type AnalyticsParams = Record<string, string | number>;

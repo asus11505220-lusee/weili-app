@@ -23,7 +23,10 @@ export function fetchFortuneFromAPI(
   issueNumber: string;
 }> {
   return new Promise((resolve, reject) => {
-    const endpoint = lotteryTypeStr === 'weili' ? '/generate' : '/generate_539';
+    const endpoint =
+      lotteryTypeStr === 'weili' ? '/generate' :
+      lotteryTypeStr === 'lotto' ? '/generate_lotto' :
+      '/generate_539';
     const url = `${API_BASE_URL}${endpoint}?zodiac_id=${zodiacId}`;
 
     const attemptFetch = (retriesLeft: number) => {

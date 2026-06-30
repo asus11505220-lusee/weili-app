@@ -9,6 +9,9 @@
       "distribution": "internal"
     },
     "preview": {
+      "env": {
+        "EXPO_PUBLIC_FORCE_TEST_ADS": "true"
+      },
       "android": {
         "buildType": "apk"
       }
