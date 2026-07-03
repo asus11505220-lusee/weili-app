@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ZodiacCard } from '@/components/zodiac-card';
@@ -33,12 +33,7 @@ export default function HomeScreen() {
 
   const handleUpgradePress = () => {
     trackUpgradeButtonClicked();
-    const message = '專業版火熱開發中！未來將解鎖「永久去廣告」與「大樂透求籤」及15期回測數據功能，敬請期待！';
-    if (Platform.OS === 'web') {
-      window.alert(message);
-    } else {
-      Alert.alert('👑 升級專業版', message, [{ text: 'OK' }]);
-    }
+    router.push('/paywall');
   };
 
   return (

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -9,6 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useProContext } from '@/context/ProContext';
 import { getBacktest } from '@/services/apiService';
 import type {
   BacktestEntry,
@@ -205,6 +207,7 @@ function BacktestItem({ item, index }: { item: BacktestEntry; index: number }) {
 
 export default function BacktestScreen() {
   const insets = useSafeAreaInsets();
+  const { isPro } = useProContext();
   const bottomPad =
     Platform.OS === 'web'
       ? WEB_TAB_MENU_PADDING
@@ -373,6 +376,63 @@ export default function BacktestScreen() {
       <Text style={{ color: textSecondary, fontSize: 13 }}>尚無回測資料</Text>
     </View>
   );
+
+  // ── 未解鎖：顯示 Paywall 引導畫面 ──────────────────────────────
+  if (!isPro) {
+    return (
+      <View style={{ flex: 1, backgroundColor }}>
+        <View
+          style={{
+            paddingTop: insets.top + 12,
+            paddingBottom: 16,
+            paddingHorizontal: 20,
+            alignItems: 'center',
+            borderBottomWidth: 1,
+            borderBottomColor: `${goldDark}44`,
+          }}>
+          <Text style={{ fontSize: 11, letterSpacing: 4, color: accentColor, marginBottom: 4 }}>
+            ✦  專業版功能  ✦
+          </Text>
+          <Text style={{ fontSize: 22, fontWeight: 'bold', color: textPrimary, letterSpacing: 2 }}>
+            回測分析中心
+          </Text>
+          <Text style={{ fontSize: 11, color: '#FF4444', marginTop: 4, textAlign: 'center' }}>
+            本功能提供之回測數據及生肖分析僅供參考，不保證中獎率。
+          </Text>
+        </View>
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 }}>
+          <Text style={{ fontSize: 56, marginBottom: 20 }}>🔒</Text>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: textPrimary, textAlign: 'center', marginBottom: 12, letterSpacing: 1 }}>
+            此功能需要專業版
+          </Text>
+          <Text style={{ fontSize: 14, color: textSecondary, textAlign: 'center', lineHeight: 24, marginBottom: 36 }}>
+            解鎖後可查看近 15 期各生肖命中數據{'\n'}分析最佳投注生肖，掌握歷史勝率
+          </Text>
+          <TouchableOpacity
+            onPress={() => router.push('/paywall')}
+            activeOpacity={0.85}
+            style={{
+              paddingVertical: 18,
+              paddingHorizontal: 48,
+              borderRadius: 18,
+              backgroundColor: accentColor,
+              shadowColor: accentColor,
+              shadowOffset: { width: 0, height: 0 },
+              shadowOpacity: 0.6,
+              shadowRadius: 16,
+              elevation: 8,
+            }}>
+            <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#000', letterSpacing: 1 }}>
+              👑  升級解鎖 NT$399
+            </Text>
+          </TouchableOpacity>
+          <Text style={{ fontSize: 12, color: textSecondary, marginTop: 14 }}>
+            付費贊助 · 完整解鎖
+          </Text>
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={{ flex: 1, backgroundColor }}>

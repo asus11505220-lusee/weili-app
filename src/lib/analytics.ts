@@ -8,6 +8,9 @@ const EVENT_FORTUNE_DRAWN = 'fortune_drawn';
 const EVENT_FORTUNE_SAVED = 'fortune_saved';
 const EVENT_AD_REWARD_CLAIMED = 'ad_reward_claimed';
 const EVENT_UPGRADE_BUTTON_CLICKED = 'upgrade_button_clicked';
+const EVENT_VIEW_SPONSOR_PAGE = 'view_sponsor_page';
+const EVENT_CLICK_PURCHASE_BUTTON = 'click_purchase_button';
+const EVENT_PURCHASE_SUCCESS = 'purchase_success';
 
 export function toAnalyticsLotteryType(lotteryId: string): AnalyticsLotteryType {
   if (lotteryId === 'jincai539') return '539';
@@ -20,6 +23,7 @@ type AnalyticsParams = Record<string, string | number>;
 type AnalyticsInstance = {
   logEvent: (name: string, params?: AnalyticsParams) => Promise<void>;
   setAnalyticsCollectionEnabled: (enabled: boolean) => Promise<void>;
+  setUserProperty: (name: string, value: string | null) => Promise<void>;
 };
 
 function reportAnalyticsError(context: string, error: unknown): void {
@@ -101,4 +105,27 @@ export function trackAdRewardClaimed(): Promise<void> {
 
 export function trackUpgradeButtonClicked(): Promise<void> {
   return logEvent(EVENT_UPGRADE_BUTTON_CLICKED);
+}
+
+export function trackViewSponsorPage(): Promise<void> {
+  return logEvent(EVENT_VIEW_SPONSOR_PAGE);
+}
+
+export function trackClickPurchaseButton(): Promise<void> {
+  return logEvent(EVENT_CLICK_PURCHASE_BUTTON);
+}
+
+export function trackPurchaseSuccess(): Promise<void> {
+  return logEvent(EVENT_PURCHASE_SUCCESS);
+}
+
+export async function setUserPropertyIsPro(value: boolean): Promise<void> {
+  if (Platform.OS === 'web') return;
+  try {
+    const analytics = getAnalytics();
+    if (!analytics) return;
+    await analytics.setUserProperty('is_pro_sponsor', value ? 'true' : null);
+  } catch (error) {
+    reportAnalyticsError('setUserPropertyIsPro', error);
+  }
 }

@@ -17,7 +17,7 @@ import { showOperationError, showUserMessage } from '@/lib/user-feedback';
 
 const REWARDED_AD_REQUEST_OPTIONS = { requestNonPersonalizedAdsOnly: true } as const;
 
-export function useFortuneDetailState(zodiacId: string) {
+export function useFortuneDetailState(zodiacId: string, isPro = false) {
   const sign = ZODIAC_MAP[zodiacId] || ZODIAC_SIGNS[0];
   const [lotteryIdx, setLotteryIdx] = useState(0);
   const lotteryTypeObj = LOTTERY_TYPES[lotteryIdx];
@@ -123,6 +123,12 @@ export function useFortuneDetailState(zodiacId: string) {
   const handleGenerateWithAdCheck = useCallback(() => {
     if (clicksLoading || watchingAd) return;
 
+    // Pro 用戶：直接求籤，不消耗次數也不看廣告
+    if (isPro) {
+      handleGenerate();
+      return;
+    }
+
     if (freeClicks > 0) {
       consumeClick()
         .then(({ consumed }) => {
@@ -137,7 +143,7 @@ export function useFortuneDetailState(zodiacId: string) {
     } else {
       triggerRewardedAdFlow();
     }
-  }, [clicksLoading, watchingAd, freeClicks, consumeClick, handleGenerate, triggerRewardedAdFlow]);
+  }, [isPro, clicksLoading, watchingAd, freeClicks, consumeClick, handleGenerate, triggerRewardedAdFlow]);
 
   useEffect(() => {
     setFortune(null);

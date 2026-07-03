@@ -2,7 +2,7 @@
   "expo": {
     "name": "生肖幸運數字",
     "slug": "ZodiacFortune",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "jsEngine": "hermes",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",

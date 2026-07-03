@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { Platform, StatusBar } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ProContextProvider } from '@/context/ProContext';
 import { hydrateSavedFortunes } from '@/hooks/platform-hooks';
 import { backgroundColor } from '@/constants/zodiac';
 import { initFirebaseAnalytics } from '@/lib/analytics';
@@ -40,10 +41,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar barStyle="light-content" backgroundColor={backgroundColor} translucent />
       {Platform.OS === 'android' ? <NavigationBar hidden style="dark" /> : null}
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="fortune/[zodiacId]" />
-      </Stack>
+      <ProContextProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="fortune/[zodiacId]" />
+          <Stack.Screen name="paywall" />
+        </Stack>
+      </ProContextProvider>
     </SafeAreaProvider>
   );
 }

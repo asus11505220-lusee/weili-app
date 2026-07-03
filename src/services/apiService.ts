@@ -1,15 +1,9 @@
-import { Platform } from 'react-native';
-
 // ---------------------------------------------------------------------------
-// Base URL — swap for your deployed domain in production.
-// Android emulator maps 10.0.2.2 → the host machine's localhost.
+// Base URL
 // ---------------------------------------------------------------------------
-const DEV_BASE =
-  Platform.OS === 'android' ? 'http://10.0.2.2:8000' : 'http://localhost:8000';
+const CLOUD_RUN_BASE = 'https://weili-api-1044661312263.asia-east1.run.app';
 
-export const API_BASE_URL = __DEV__
-  ? DEV_BASE
-  : 'https://YOUR_PRODUCTION_API_DOMAIN.com';
+export const API_BASE_URL = CLOUD_RUN_BASE;
 
 // ---------------------------------------------------------------------------
 // Types

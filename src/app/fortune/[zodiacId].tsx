@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AdBanner } from '@/components/ad-banner'; // 🌟 新增：匯入真正的廣告元件
+import { AdBanner } from '@/components/ad-banner';
 import { NumberBall } from '@/components/number-ball';
 import {
   LOTTERY_TYPES,
@@ -26,6 +26,7 @@ import {
   textPrimary,
   textSecondary,
 } from '@/constants/zodiac';
+import { useProContext } from '@/context/ProContext';
 import { useFortuneDetailState } from '@/hooks/use-fortune-detail';
 import { ensureSavedFortunesHydrated, useMutation } from '@/hooks/platform-hooks';
 import { toAnalyticsLotteryType, trackFortuneSaved } from '@/lib/analytics';
@@ -36,7 +37,8 @@ export default function FortuneDetailScreen() {
   const { zodiacId: zodiacIdParam } = useLocalSearchParams<{ zodiacId: string }>();
   const zodiacId = zodiacIdParam ?? '1';
   const insets = useSafeAreaInsets();
-  const state = useFortuneDetailState(zodiacId);
+  const { isPro } = useProContext();
+  const state = useFortuneDetailState(zodiacId, isPro);
   const { mutate: insertFortune } = useMutation('fortunes', 'insert');
 
   const scrollHeight = Dimensions.get('window').height - insets.top - insets.bottom;
@@ -68,19 +70,23 @@ export default function FortuneDetailScreen() {
       });
   }, [zodiacId, state, insertFortune]);
 
+  // Pro 用戶：無限次數，繞過免費額度限制
+  const effectiveFreeClicks = isPro ? 99 : state.freeClicks;
+
   const buttonText =
-    state.freeClicks > 0
+    effectiveFreeClicks > 0
       ? state.revealed
         ? '🔄  重新求籤'
         : '🔮  召喚幸運數字'
       : '📺 觀看廣告解鎖 3 次機會';
 
-  const freeClicksDisplay =
-    state.freeClicks > 0
-      ? `今日剩餘免費召喚次數：${state.freeClicks} 次`
+  const freeClicksDisplay = isPro
+    ? '👑 專業版：無限次數召喚'
+    : effectiveFreeClicks > 0
+      ? `今日剩餘免費召喚次數：${effectiveFreeClicks} 次`
       : '❌ 免費額度已用完，請看廣告解鎖次數';
 
-  const freeClicksColor = state.freeClicks > 0 ? textSecondary : '#EF4444';
+  const freeClicksColor = isPro ? accentColor : effectiveFreeClicks > 0 ? textSecondary : '#EF4444';
 
   return (
     <View style={{ flex: 1, backgroundColor }}>
@@ -128,10 +134,18 @@ export default function FortuneDetailScreen() {
           }}>
           {LOTTERY_TYPES.map((lt, idx) => {
             const isActive = state.lotteryIdx === idx;
+            const isLotto = lt.id === 'lotto';
+            const locked = isLotto && !isPro;
             return (
               <TouchableOpacity
                 key={lt.id}
-                onPress={() => state.setLotteryIdx(idx)}
+                onPress={() => {
+                  if (locked) {
+                    router.push('/paywall');
+                    return;
+                  }
+                  state.setLotteryIdx(idx);
+                }}
                 style={{
                   flex: 1,
                   paddingVertical: 14,
@@ -143,10 +157,10 @@ export default function FortuneDetailScreen() {
                   style={{
                     fontSize: 16,
                     fontWeight: isActive ? 'bold' : '400',
-                    color: isActive ? backgroundColor : textSecondary,
+                    color: isActive ? backgroundColor : locked ? `${textSecondary}66` : textSecondary,
                     letterSpacing: 1,
                   }}>
-                  {lt.label}
+                  {locked ? '🔒 ' : ''}{lt.label}
                 </Text>
                 <Text
                   style={{
@@ -154,8 +168,7 @@ export default function FortuneDetailScreen() {
                     color: isActive ? `${backgroundColor}CC` : `${textSecondary}AA`,
                     marginTop: 2,
                   }}>
-                  {lt.primaryCount}個號碼 (1-{lt.primaryMax})
-                  {lt.hasSpecial ? ' + 特別號' : ''}
+                  {locked ? 'PRO 限定' : `${lt.primaryCount}個號碼 (1-${lt.primaryMax})${lt.hasSpecial ? ' + 特別號' : ''}`}
                 </Text>
               </TouchableOpacity>
             );
@@ -359,8 +372,8 @@ export default function FortuneDetailScreen() {
               </Text>
             </View>
 
-            {/* 🌟 真正的廣告橫幅 */}
-            <AdBanner />
+            {/* Pro 用戶不顯示廣告 */}
+            {!isPro && <AdBanner />}
 
           </View>
         ) : state.saving ? (
